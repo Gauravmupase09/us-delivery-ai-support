@@ -1,0 +1,23 @@
+# API
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LangGraph
+langgraph
+
+# Gemini
+langchain-google-genai
+
+# Embeddings
+sentence-transformers
+
+# Vector Database
+qdrant-client
