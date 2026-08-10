@@ -1,0 +1,197 @@
+{
+  "source": "knowledge_base/products/databridge-pro.md",
+  "document_type": "product",
+  "product": "DataBridge Pro",
+  "document_title": "DataBridge Pro — Product Reference",
+  "chunk_count": 10,
+  "chunks": [
+    {
+      "chunk_id": "9b22d61f-bd09-5fe9-8271-703490f8276b",
+      "chunk_index": 0,
+      "text": "# DataBridge Pro — Product Reference\n\n## Overview\n\nDataBridge Pro is a managed data integration platform that enables organisations to ingest, transform, and route data between internal systems and third-party services. It supports batch and streaming pipelines, schema validation, and a connector marketplace with 80+ pre-built integrations.\n\n**Current stable version:** 3.1.2  \n**Previous stable version:** 2.6.0  \n**Deprecated (EOL 2025-12-31):** 2.3.x and below",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Overview"
+        ],
+        "section": "Overview",
+        "chunk_index": 0,
+        "chunk_id": "9b22d61f-bd09-5fe9-8271-703490f8276b"
+      }
+    },
+    {
+      "chunk_id": "8987a61e-ddbc-52a4-a23f-2dba6f2c0b82",
+      "chunk_index": 1,
+      "text": "## Core Modules\n\n### Data Ingestion\n\nHandles raw data intake from sources including REST APIs, databases, file uploads (CSV, JSON, Parquet), and message queues (Kafka, SQS).\n\n**Key configuration fields:**\n\n- `source_type` — one of `rest_api`, `database`, `file`, `queue`\n- `batch_size` — records per batch (default: 1000, max: 50000)\n- `retry_policy` — `none`, `linear`, or `exponential` (recommended: `exponential`)\n- `schema_enforcement` — `strict`, `loose`, or `off`\n\n**Common errors:**\n\n- `ERR_CONNECTION_TIMEOUT` — Source unreachable. Check network rules and firewall allowlist.\n- `SCHEMA_MISMATCH` — Incoming record does not match registered schema. Review schema version in Schema Management.\n- `RATE_LIMIT_EXCEEDED` — Source API has throttled requests. Reduce `batch_size` or add delay between batches.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Core Modules",
+          "Data Ingestion"
+        ],
+        "section": "Data Ingestion",
+        "chunk_index": 1,
+        "chunk_id": "8987a61e-ddbc-52a4-a23f-2dba6f2c0b82"
+      }
+    },
+    {
+      "chunk_id": "7943d0d8-ff96-5b96-8ed1-f409a51568e0",
+      "chunk_index": 2,
+      "text": "### Schema Management\n\nMaintains versioned schemas for all data streams. Schemas are defined in JSON Schema draft-07 format.\n\n- **Schema registry URL:** `https://registry.databridge.yourdomain.com`\n- Schema versions are immutable once published. Create a new version to make changes.\n- Breaking changes (field removal, type change) require a new major version and a migration plan.\n\n**Tip:** Use `schema_enforcement: loose` during initial onboarding, then tighten to `strict` once the pipeline is stable.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Core Modules",
+          "Schema Management"
+        ],
+        "section": "Schema Management",
+        "chunk_index": 2,
+        "chunk_id": "7943d0d8-ff96-5b96-8ed1-f409a51568e0"
+      }
+    },
+    {
+      "chunk_id": "2b0d6c63-6525-56b7-8390-bbba72938898",
+      "chunk_index": 3,
+      "text": "### Pipeline Monitoring\n\nReal-time and historical visibility into pipeline health.\n\n- **Heartbeat interval:** every 60 seconds. If no heartbeat for 15 minutes, alert fires.\n- **Dashboard path:** Settings → Monitoring → Pipelines\n- **Key metrics:** records_processed, error_rate, lag_seconds, throughput_rps\n\n**Alert thresholds (defaults):**\n\n| Metric | Warning | Critical |\n|--------|---------|----------|\n| Error rate | > 1% | > 5% |\n| Lag | > 30s | > 300s |\n| Heartbeat | missed 1 | missed 3 |",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Core Modules",
+          "Pipeline Monitoring"
+        ],
+        "section": "Pipeline Monitoring",
+        "chunk_index": 3,
+        "chunk_id": "2b0d6c63-6525-56b7-8390-bbba72938898"
+      }
+    },
+    {
+      "chunk_id": "dd9404d2-2099-5ff9-8457-c2fa5751b7b6",
+      "chunk_index": 4,
+      "text": "### Connectors\n\nPre-built connectors are available for Salesforce, Snowflake, BigQuery, Jira, HubSpot, Slack, and 75+ others.\n\n- Connector versions are pinned per pipeline. Update connectors explicitly — they do not auto-update.\n- OAuth connectors require token refresh every 60 days. Set calendar reminders or enable auto-refresh in Settings → Connectors → [connector name] → Auto-refresh.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Core Modules",
+          "Connectors"
+        ],
+        "section": "Connectors",
+        "chunk_index": 4,
+        "chunk_id": "dd9404d2-2099-5ff9-8457-c2fa5751b7b6"
+      }
+    },
+    {
+      "chunk_id": "1fec6130-179d-59f8-8de5-72bc278bf798",
+      "chunk_index": 5,
+      "text": "### API\n\nFull REST API available at `https://api.databridge.yourdomain.com/v3/`.\n\n- Authentication: Bearer token (API key from Settings → API Keys)\n- Rate limit: 1000 req/min (Enterprise), 200 req/min (Professional), 60 req/min (Starter)\n- Webhook delivery: HMAC-SHA256 signature in `X-DataBridge-Signature` header",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Core Modules",
+          "API"
+        ],
+        "section": "API",
+        "chunk_index": 5,
+        "chunk_id": "1fec6130-179d-59f8-8de5-72bc278bf798"
+      }
+    },
+    {
+      "chunk_id": "0bbfb5f1-7cc7-5f43-b30e-27cf9c6b45ba",
+      "chunk_index": 6,
+      "text": "## Common Support Scenarios\n\n### Pipeline stopped processing\n\n1. Check Pipeline Monitoring dashboard for last heartbeat.\n2. Review error logs under Monitoring → Logs → filter by pipeline ID.\n3. Check if source credentials have expired (common after 90 days).\n4. Restart the pipeline from the UI: Pipelines → [pipeline] → Actions → Restart.\n5. If restart fails, check downstream quota: `QUOTA_EXCEEDED` error indicates storage limit reached.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Common Support Scenarios",
+          "Pipeline stopped processing"
+        ],
+        "section": "Pipeline stopped processing",
+        "chunk_index": 6,
+        "chunk_id": "0bbfb5f1-7cc7-5f43-b30e-27cf9c6b45ba"
+      }
+    },
+    {
+      "chunk_id": "be74c678-bf23-5f9a-86ac-46ea76ff4b2a",
+      "chunk_index": 7,
+      "text": "### Schema mismatch errors flooding logs\n\n1. Identify the field causing the mismatch in the error detail.\n2. In Schema Management, compare the registered schema version vs the incoming payload.\n3. Either update the source to match the schema, or publish a new schema version.\n4. Do **not** set `schema_enforcement: off` in production — this bypasses all validation.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Common Support Scenarios",
+          "Schema mismatch errors flooding logs"
+        ],
+        "section": "Schema mismatch errors flooding logs",
+        "chunk_index": 7,
+        "chunk_id": "be74c678-bf23-5f9a-86ac-46ea76ff4b2a"
+      }
+    },
+    {
+      "chunk_id": "37ad5adc-5674-556f-bdc2-47192179fe4c",
+      "chunk_index": 8,
+      "text": "### Connector authentication failure\n\n1. Regenerate the OAuth token from the connector settings page.\n2. Ensure the redirect URI matches exactly (including trailing slash).\n3. For Salesforce: confirm the Connected App has `api`, `refresh_token`, and `offline_access` scopes.\n4. For BigQuery: the service account must have `roles/bigquery.dataEditor` on the target dataset.",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Common Support Scenarios",
+          "Connector authentication failure"
+        ],
+        "section": "Connector authentication failure",
+        "chunk_index": 8,
+        "chunk_id": "37ad5adc-5674-556f-bdc2-47192179fe4c"
+      }
+    },
+    {
+      "chunk_id": "3259e1b1-27f0-50ae-93dc-6c5333749cce",
+      "chunk_index": 9,
+      "text": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Pipelines | 5 | 25 | 100 | Unlimited |\n| Records/month | 5M | 50M | 500M | Unlimited |\n| Connectors | 10 | 40 | 80 | All |\n| API rate limit | 60/min | 200/min | 500/min | 1000/min |\n| Support SLA | 48h | 24h | 8h | 2h |",
+      "metadata": {
+        "source": "knowledge_base/products/databridge-pro.md",
+        "document_type": "product",
+        "product": "DataBridge Pro",
+        "document_title": "DataBridge Pro — Product Reference",
+        "heading_path": [
+          "DataBridge Pro — Product Reference",
+          "Pricing & Limits by Plan"
+        ],
+        "section": "Pricing & Limits by Plan",
+        "chunk_index": 9,
+        "chunk_id": "3259e1b1-27f0-50ae-93dc-6c5333749cce"
+      }
+    }
+  ]
+}

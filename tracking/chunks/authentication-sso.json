@@ -1,0 +1,134 @@
+{
+  "source": "knowledge_base/troubleshooting/authentication-sso.md",
+  "document_type": "troubleshooting",
+  "product": null,
+  "document_title": "Troubleshooting: Authentication & SSO",
+  "chunk_count": 7,
+  "chunks": [
+    {
+      "chunk_id": "a1762a59-b445-5598-a9dc-815652f542f2",
+      "chunk_index": 0,
+      "text": "# Troubleshooting: Authentication & SSO\n\nThis guide covers the most common authentication and single sign-on issues across all products.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO"
+        ],
+        "section": "Troubleshooting: Authentication & SSO",
+        "chunk_index": 0,
+        "chunk_id": "a1762a59-b445-5598-a9dc-815652f542f2"
+      }
+    },
+    {
+      "chunk_id": "3ef30402-afcd-5587-8642-dfa5742c114c",
+      "chunk_index": 1,
+      "text": "## Error Reference\n\n| Error Code | Product(s) | Meaning | First Action |\n|------------|-----------|---------|-------------|\n| `AUTH_TOKEN_EXPIRED` | All | Token TTL exceeded | Re-authenticate or rotate service token |\n| `403 Forbidden: insufficient_scope` | All | Token lacks required permission scope | Review and update token scopes |\n| `SAML_ASSERTION_EXPIRED` | SecureVault, CloudSync | Clock skew > 5 min between IDP and SP | Sync NTP on both systems |\n| `AUDIENCE_MISMATCH` | SecureVault | Entity ID mismatch in SAML config | Correct Entity ID in IDP to match SP URL |\n| `GROUP_NOT_MAPPED` | SecureVault, CloudSync | IDP group has no role mapping | Add group mapping in SSO settings |\n| `SESSION_INVALID` | All | Concurrent session limit reached | Sign out other sessions or increase limit |\n| `SSO_GROUP_NOT_FOUND` | CloudSync | Group name case mismatch | Verify exact group name including case |",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "Error Reference"
+        ],
+        "section": "Error Reference",
+        "chunk_index": 1,
+        "chunk_id": "3ef30402-afcd-5587-8642-dfa5742c114c"
+      }
+    },
+    {
+      "chunk_id": "9a4a94d7-ee3b-5901-9c76-002f10b62c0b",
+      "chunk_index": 2,
+      "text": "## SSO Setup Checklist\n\nBefore opening a support ticket for SSO issues, confirm all of the following:\n\n- [ ] SAML metadata XML is current (not expired)\n- [ ] ACS URL in IDP matches exactly: `https://[product].yourdomain.com/sso/saml/callback`\n- [ ] Entity ID in IDP matches exactly: `https://[product].yourdomain.com`\n- [ ] At least one group mapping exists in the product SSO settings\n- [ ] System clocks on IDP and service provider are synchronised (NTP)\n- [ ] The user's IDP group is mapped to a product role\n- [ ] Password login fallback is enabled for emergency admin access",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "SSO Setup Checklist"
+        ],
+        "section": "SSO Setup Checklist",
+        "chunk_index": 2,
+        "chunk_id": "9a4a94d7-ee3b-5901-9c76-002f10b62c0b"
+      }
+    },
+    {
+      "chunk_id": "b7b890f0-e69a-538d-9209-e8745dac4155",
+      "chunk_index": 3,
+      "text": "## New Users Cannot Authenticate via SSO\n\n**Symptom:** Existing users log in fine; new joiners get an error.\n\n**Most common cause:** The new user's IDP group has not been mapped to a product role.\n\n**Resolution:**\n\n1. Log in to the product as an admin.\n2. Navigate to Settings → SSO → Group Mapping.\n3. Verify the user's primary IDP group appears in the list with a role assigned.\n4. If the group is missing, add it with the appropriate role.\n5. Ask the user to retry — no reprovisioning needed after mapping is added.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "New Users Cannot Authenticate via SSO"
+        ],
+        "section": "New Users Cannot Authenticate via SSO",
+        "chunk_index": 3,
+        "chunk_id": "b7b890f0-e69a-538d-9209-e8745dac4155"
+      }
+    },
+    {
+      "chunk_id": "5ad16618-622a-55c3-8787-7f5300dff42e",
+      "chunk_index": 4,
+      "text": "## Service Account Token Expired\n\n**Symptom:** Automated jobs or API integrations return `AUTH_TOKEN_EXPIRED`.\n\n**Resolution:**\n\n1. Log in as an admin.\n2. Navigate to Settings → API Keys → [service account].\n3. Click Rotate to generate a new token.\n4. Update the token in the downstream service (environment variable, secret manager, etc.).\n5. Consider enabling auto-rotation: Settings → API Keys → [key] → Auto-rotate → Every 90 days.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "Service Account Token Expired"
+        ],
+        "section": "Service Account Token Expired",
+        "chunk_index": 4,
+        "chunk_id": "5ad16618-622a-55c3-8787-7f5300dff42e"
+      }
+    },
+    {
+      "chunk_id": "6c8ec0da-fe6a-52f7-a5b4-7bc255aeae12",
+      "chunk_index": 5,
+      "text": "## Concurrent Session Limit\n\n**Symptom:** `SESSION_INVALID` error on second device login.\n\n**Resolution:**\n\n- Starter plan: 1 concurrent session per user.\n- Professional+: configurable up to 10 concurrent sessions.\n- Admin override: Settings → Security → Session Policy → Max Concurrent Sessions.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "Concurrent Session Limit"
+        ],
+        "section": "Concurrent Session Limit",
+        "chunk_index": 5,
+        "chunk_id": "6c8ec0da-fe6a-52f7-a5b4-7bc255aeae12"
+      }
+    },
+    {
+      "chunk_id": "ba1f676e-7b4c-58cc-bdf2-86205e61da51",
+      "chunk_index": 6,
+      "text": "## Scope Errors (`403 Forbidden: insufficient_scope`)\n\nTokens are scoped at creation time. Common missing scopes:\n\n| Product | Operation | Required Scope |\n|---------|-----------|---------------|\n| DataBridge Pro | Write pipeline config | `pipelines:write` |\n| DataBridge Pro | Read audit logs | `audit:read` |\n| CloudSync | Manage permissions | `permissions:admin` |\n| AnalyticsHub | Export data | `exports:read` |\n| SecureVault | Rotate keys | `keys:rotate` |\n| WorkflowEngine | Trigger workflow | `workflows:execute` |\n\nTo add scopes to an existing token: tokens are **immutable** — create a new token with the required scopes and revoke the old one.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/authentication-sso.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Authentication & SSO",
+        "heading_path": [
+          "Troubleshooting: Authentication & SSO",
+          "Scope Errors (`403 Forbidden: insufficient_scope`)"
+        ],
+        "section": "Scope Errors (`403 Forbidden: insufficient_scope`)",
+        "chunk_index": 6,
+        "chunk_id": "ba1f676e-7b4c-58cc-bdf2-86205e61da51"
+      }
+    }
+  ]
+}

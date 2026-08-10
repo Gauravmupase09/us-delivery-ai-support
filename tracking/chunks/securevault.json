@@ -1,0 +1,179 @@
+{
+  "source": "knowledge_base/products/securevault.md",
+  "document_type": "product",
+  "product": "SecureVault",
+  "document_title": "SecureVault — Product Reference",
+  "chunk_count": 9,
+  "chunks": [
+    {
+      "chunk_id": "2c494dc0-0397-5175-b4d1-ceda7ab358b3",
+      "chunk_index": 0,
+      "text": "# SecureVault — Product Reference\n\n## Overview\n\nSecureVault is an enterprise secrets and key management platform. It provides centralised storage for API keys, credentials, certificates, and encryption keys, with audit logging, role-based access control, and integrations with major cloud providers and CI/CD pipelines.\n\n**Current stable version:** 2.6.0  \n**Previous stable version:** 2.5.3",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Overview"
+        ],
+        "section": "Overview",
+        "chunk_index": 0,
+        "chunk_id": "2c494dc0-0397-5175-b4d1-ceda7ab358b3"
+      }
+    },
+    {
+      "chunk_id": "76fb539d-4f25-50d0-a248-c0b83638ff13",
+      "chunk_index": 1,
+      "text": "## Core Modules\n\n### Authentication\n\nSecureVault supports multiple authentication methods:\n\n- **Username + password** with MFA (TOTP or hardware key)\n- **SSO via SAML 2.0** (Okta, Azure AD, Google Workspace, Ping Identity)\n- **Machine-to-machine:** service account tokens with scoped permissions\n\nToken expiry defaults: user tokens 8 hours, service tokens 90 days.  \n`AUTH_TOKEN_EXPIRED` errors indicate the token has exceeded its TTL — re-authenticate or rotate the service token.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Core Modules",
+          "Authentication"
+        ],
+        "section": "Authentication",
+        "chunk_index": 1,
+        "chunk_id": "76fb539d-4f25-50d0-a248-c0b83638ff13"
+      }
+    },
+    {
+      "chunk_id": "f3a94daa-ca51-5182-80aa-da08d74bdf38",
+      "chunk_index": 2,
+      "text": "### Encryption\n\nAll secrets are encrypted at rest using AES-256-GCM. In-transit encryption uses TLS 1.3 minimum.\n\n- Customer-managed keys (CMK) available on Business and Enterprise plans.\n- Key rotation: automatic 90-day rotation (configurable). Manual rotation available anytime.\n- Hardware Security Module (HSM) backing available for Enterprise.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Core Modules",
+          "Encryption"
+        ],
+        "section": "Encryption",
+        "chunk_index": 2,
+        "chunk_id": "f3a94daa-ca51-5182-80aa-da08d74bdf38"
+      }
+    },
+    {
+      "chunk_id": "d894b402-336f-5ebf-a43a-f76240145f2e",
+      "chunk_index": 3,
+      "text": "### Audit Logs\n\nImmutable, tamper-evident log of all read, write, delete, and permission change events.\n\n- Retention: 90 days (Starter/Professional), 1 year (Business), 7 years (Enterprise).\n- Export: JSON or CSV, via UI or API.\n- SIEM integration: Splunk, Datadog, and generic syslog supported.\n- Searching logs: Audit → Logs → filter by user, resource, action, or time range.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Core Modules",
+          "Audit Logs"
+        ],
+        "section": "Audit Logs",
+        "chunk_index": 3,
+        "chunk_id": "d894b402-336f-5ebf-a43a-f76240145f2e"
+      }
+    },
+    {
+      "chunk_id": "11e663a2-06b8-5428-a0de-52a10b623380",
+      "chunk_index": 4,
+      "text": "### Key Management\n\nCreate, rotate, and retire encryption keys.\n\n- **Key states:** `active`, `pending_rotation`, `retired`, `destroyed`\n- Keys in `pending_rotation` state are still valid for decryption but cannot be used for new encryption.\n- `CHECKSUM_MISMATCH` errors during decryption indicate the data was encrypted with a key that has since been destroyed. Contact support immediately — recovery may be possible within the 30-day soft-delete window.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Core Modules",
+          "Key Management"
+        ],
+        "section": "Key Management",
+        "chunk_index": 4,
+        "chunk_id": "11e663a2-06b8-5428-a0de-52a10b623380"
+      }
+    },
+    {
+      "chunk_id": "898eaeba-ea03-5313-baca-0bb13a64e108",
+      "chunk_index": 5,
+      "text": "### SSO Configuration\n\n1. Obtain the SAML metadata XML from your IDP.\n2. Upload in Settings → SSO → Configure → Upload Metadata.\n3. Set the Assertion Consumer Service (ACS) URL to `https://vault.yourdomain.com/sso/saml/callback`.\n4. Map IDP group attributes to SecureVault roles in Settings → SSO → Group Mapping.\n\n**Common SSO errors:**\n\n- `SAML_ASSERTION_EXPIRED` — clock skew between IDP and SecureVault exceeds 5 minutes. Sync NTP on both.\n- `AUDIENCE_MISMATCH` — the Entity ID in the IDP config does not match `https://vault.yourdomain.com`.\n- `GROUP_NOT_MAPPED` — IDP group has no corresponding SecureVault role assigned.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Core Modules",
+          "SSO Configuration"
+        ],
+        "section": "SSO Configuration",
+        "chunk_index": 5,
+        "chunk_id": "898eaeba-ea03-5313-baca-0bb13a64e108"
+      }
+    },
+    {
+      "chunk_id": "1c8e11cd-cdb0-54ad-a7b0-a546803d814d",
+      "chunk_index": 6,
+      "text": "## Common Support Scenarios\n\n### Users cannot log in after SSO migration\n\n1. Verify ACS URL and Entity ID are correct in the IDP.\n2. Check for clock skew: `SAML_ASSERTION_EXPIRED` in audit logs.\n3. Confirm group mappings exist for all IDP groups users belong to.\n4. Temporarily allow password login for admins: Settings → SSO → Fallback → Enable Password Login (Emergency).",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Common Support Scenarios",
+          "Users cannot log in after SSO migration"
+        ],
+        "section": "Users cannot log in after SSO migration",
+        "chunk_index": 6,
+        "chunk_id": "1c8e11cd-cdb0-54ad-a7b0-a546803d814d"
+      }
+    },
+    {
+      "chunk_id": "bbdb55b7-43ea-5f8c-beca-5662133fdd14",
+      "chunk_index": 7,
+      "text": "### Secret rotation breaking downstream services\n\n1. SecureVault supports **dual-active rotation**: the old and new secret are both valid during a transition window (default 24 hours).\n2. Enable dual-active rotation: Key Management → [secret] → Rotate → Advanced → Enable Dual-Active.\n3. Update downstream services to fetch the new secret during the window.\n4. After confirmation, retire the old version.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Common Support Scenarios",
+          "Secret rotation breaking downstream services"
+        ],
+        "section": "Secret rotation breaking downstream services",
+        "chunk_index": 7,
+        "chunk_id": "bbdb55b7-43ea-5f8c-beca-5662133fdd14"
+      }
+    },
+    {
+      "chunk_id": "2a02736a-350a-54ca-8c26-c5f2e88a8572",
+      "chunk_index": 8,
+      "text": "### Audit log shows unauthorised access attempts\n\n1. Identify the source IP and user from the log entry.\n2. If the IP is unrecognised, immediately revoke the affected token: API Keys → [key] → Revoke.\n3. Enable IP allowlisting: Settings → Security → IP Allowlist.\n4. Review and tighten permissions for the affected role.",
+      "metadata": {
+        "source": "knowledge_base/products/securevault.md",
+        "document_type": "product",
+        "product": "SecureVault",
+        "document_title": "SecureVault — Product Reference",
+        "heading_path": [
+          "SecureVault — Product Reference",
+          "Common Support Scenarios",
+          "Audit log shows unauthorised access attempts"
+        ],
+        "section": "Audit log shows unauthorised access attempts",
+        "chunk_index": 8,
+        "chunk_id": "2a02736a-350a-54ca-8c26-c5f2e88a8572"
+      }
+    }
+  ]
+}

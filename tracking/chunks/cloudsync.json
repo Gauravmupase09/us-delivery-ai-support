@@ -1,0 +1,197 @@
+{
+  "source": "knowledge_base/products/cloudsync.md",
+  "document_type": "product",
+  "product": "CloudSync",
+  "document_title": "CloudSync — Product Reference",
+  "chunk_count": 10,
+  "chunks": [
+    {
+      "chunk_id": "79943498-196d-5f9c-a3e2-7743e8cf0e96",
+      "chunk_index": 0,
+      "text": "# CloudSync — Product Reference\n\n## Overview\n\nCloudSync is a real-time file and data synchronisation platform that keeps content consistent across cloud storage providers, on-premise systems, and end-user devices. It supports conflict resolution, selective sync, bandwidth throttling, and granular permission controls.\n\n**Current stable version:** 2.5.0  \n**Previous stable version:** 2.4.1  \n**Deprecated (EOL 2025-09-30):** 2.2.x and below",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Overview"
+        ],
+        "section": "Overview",
+        "chunk_index": 0,
+        "chunk_id": "79943498-196d-5f9c-a3e2-7743e8cf0e96"
+      }
+    },
+    {
+      "chunk_id": "5bbf1bb7-fbc6-5b7c-b716-da1bf3856126",
+      "chunk_index": 1,
+      "text": "## Core Modules\n\n### File Sync\n\nBidirectional sync between configured endpoints. Supports Amazon S3, Azure Blob, Google Cloud Storage, on-premise NAS, and desktop clients (Windows, macOS).\n\n**Sync modes:**\n\n- `realtime` — changes propagate within seconds (requires persistent connection)\n- `scheduled` — sync runs on a cron schedule (minimum every 5 minutes)\n- `manual` — sync triggered via API or UI action\n\n**Configuration options:**\n\n- `include_patterns` — glob patterns for files to include (e.g., `**/*.csv`)\n- `exclude_patterns` — glob patterns to exclude (e.g., `**/.DS_Store`, `**/node_modules`)\n- `max_file_size_mb` — files above this limit are skipped (default: 500)\n- `versioning` — keep last N versions per file (default: 10, max: 100)",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Core Modules",
+          "File Sync"
+        ],
+        "section": "File Sync",
+        "chunk_index": 1,
+        "chunk_id": "5bbf1bb7-fbc6-5b7c-b716-da1bf3856126"
+      }
+    },
+    {
+      "chunk_id": "659e8548-9cbc-5131-8627-2793bd31d285",
+      "chunk_index": 2,
+      "text": "### Conflict Resolution\n\nWhen the same file is modified on two endpoints before a sync cycle completes, a conflict is created.\n\n**Resolution strategies:**\n\n- `newest_wins` — most recent modification timestamp takes precedence\n- `source_wins` — the designated \"primary\" endpoint always wins\n- `manual` — conflict is held in queue for human review\n- `fork` — both versions kept; conflicted copy created with timestamp suffix\n\nConflicts are visible at: Settings → Sync → Conflicts.  \nUnresolved conflicts older than 30 days trigger an alert to the account admin.",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Core Modules",
+          "Conflict Resolution"
+        ],
+        "section": "Conflict Resolution",
+        "chunk_index": 2,
+        "chunk_id": "659e8548-9cbc-5131-8627-2793bd31d285"
+      }
+    },
+    {
+      "chunk_id": "5b9214d4-bf85-5c0b-aca2-8ef59283faa3",
+      "chunk_index": 3,
+      "text": "### Permissions\n\nFile-level and folder-level permissions are enforced independently of the underlying storage provider's permissions.\n\n**Permission levels:**\n\n- `read` — can download/view\n- `write` — can upload and modify\n- `admin` — can change permissions, delete, and manage shares\n\n**SSO integration:** CloudSync respects group memberships from Okta, Azure AD, and Google Workspace. Group sync runs every 15 minutes.\n\n**Known limitation:** Permission changes made directly in the underlying storage provider (e.g., AWS IAM) are not reflected in CloudSync until the next sync cycle. Always manage permissions through CloudSync for consistent enforcement.",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Core Modules",
+          "Permissions"
+        ],
+        "section": "Permissions",
+        "chunk_index": 3,
+        "chunk_id": "5b9214d4-bf85-5c0b-aca2-8ef59283faa3"
+      }
+    },
+    {
+      "chunk_id": "4e129e59-a3c5-5647-8be4-afe3b309a3cf",
+      "chunk_index": 4,
+      "text": "### Bandwidth Limits\n\nTo avoid saturating network links, configure bandwidth throttling per sync job.\n\n- `upload_limit_mbps` and `download_limit_mbps` (0 = unlimited)\n- Throttling schedules allow different limits by time of day (e.g., reduced during business hours)\n- Network path: Settings → Sync Jobs → [job] → Bandwidth",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Core Modules",
+          "Bandwidth Limits"
+        ],
+        "section": "Bandwidth Limits",
+        "chunk_index": 4,
+        "chunk_id": "4e129e59-a3c5-5647-8be4-afe3b309a3cf"
+      }
+    },
+    {
+      "chunk_id": "1f5cdd37-ca8e-5d4f-a6fa-8c91b0eb791b",
+      "chunk_index": 5,
+      "text": "### Integrations\n\nCloudSync integrates with Slack (sync status notifications), PagerDuty (critical alert routing), Jira (attach synced files to tickets), and Salesforce (sync customer documents to account records).",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Core Modules",
+          "Integrations"
+        ],
+        "section": "Integrations",
+        "chunk_index": 5,
+        "chunk_id": "1f5cdd37-ca8e-5d4f-a6fa-8c91b0eb791b"
+      }
+    },
+    {
+      "chunk_id": "7330912f-5e2c-5d1b-9441-c774453f09dd",
+      "chunk_index": 6,
+      "text": "## Common Support Scenarios\n\n### Sync has stopped / files not updating\n\n1. Check the sync job status at Settings → Sync Jobs. Look for `STALLED` or `ERROR` state.\n2. Inspect the job log — most common causes:\n   - Expired credentials for the destination storage provider\n   - File above `max_file_size_mb` blocking the queue\n   - Network timeout (`ERR_CONNECTION_TIMEOUT`)\n3. Restart the job: Sync Jobs → [job] → Actions → Force Sync.\n4. If using `realtime` mode, verify the persistent connection is healthy (green dot in the UI).",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Common Support Scenarios",
+          "Sync has stopped / files not updating"
+        ],
+        "section": "Sync has stopped / files not updating",
+        "chunk_index": 6,
+        "chunk_id": "7330912f-5e2c-5d1b-9441-c774453f09dd"
+      }
+    },
+    {
+      "chunk_id": "8fd68767-fdf7-57c0-983a-b2dd8e1142d6",
+      "chunk_index": 7,
+      "text": "### Conflict storm after bulk upload\n\nIf many files were uploaded offline and synced simultaneously:\n\n1. Switch the job temporarily to `manual` mode.\n2. Download the conflict report: Sync Jobs → [job] → Export Conflicts.\n3. Resolve conflicts in bulk using the API: `POST /v2/conflicts/resolve` with strategy in payload.\n4. Re-enable the original sync mode.",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Common Support Scenarios",
+          "Conflict storm after bulk upload"
+        ],
+        "section": "Conflict storm after bulk upload",
+        "chunk_index": 7,
+        "chunk_id": "8fd68767-fdf7-57c0-983a-b2dd8e1142d6"
+      }
+    },
+    {
+      "chunk_id": "bdad0748-86e7-5347-af05-ec1b078d2249",
+      "chunk_index": 8,
+      "text": "### New users cannot access synced files\n\n1. Confirm the user's group membership is correct in the IDP (Okta/Azure AD/Google).\n2. Wait up to 15 minutes for the group sync cycle, or force a manual group sync: Settings → Integrations → [IDP] → Sync Now.\n3. Verify the user has been assigned the correct permission level in CloudSync (not just in the IDP).\n4. Check if `SSO_GROUP_NOT_FOUND` appears in audit logs — this means the group name in CloudSync does not match the IDP group name exactly (case-sensitive).",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Common Support Scenarios",
+          "New users cannot access synced files"
+        ],
+        "section": "New users cannot access synced files",
+        "chunk_index": 8,
+        "chunk_id": "bdad0748-86e7-5347-af05-ec1b078d2249"
+      }
+    },
+    {
+      "chunk_id": "b2eab422-079d-5ad5-85f9-b9c4e8f6be4c",
+      "chunk_index": 9,
+      "text": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Storage synced | 100 GB | 1 TB | 10 TB | Unlimited |\n| Sync endpoints | 2 | 10 | 50 | Unlimited |\n| File versioning | 5 versions | 25 versions | 100 versions | Unlimited |\n| Bandwidth throttling | No | Yes | Yes | Yes |\n| Support SLA | 48h | 24h | 8h | 2h |",
+      "metadata": {
+        "source": "knowledge_base/products/cloudsync.md",
+        "document_type": "product",
+        "product": "CloudSync",
+        "document_title": "CloudSync — Product Reference",
+        "heading_path": [
+          "CloudSync — Product Reference",
+          "Pricing & Limits by Plan"
+        ],
+        "section": "Pricing & Limits by Plan",
+        "chunk_index": 9,
+        "chunk_id": "b2eab422-079d-5ad5-85f9-b9c4e8f6be4c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "source": "knowledge_base/products/workflowengine.md",
+  "document_type": "product",
+  "product": "WorkflowEngine",
+  "document_title": "WorkflowEngine — Product Reference",
+  "chunk_count": 10,
+  "chunks": [
+    {
+      "chunk_id": "a295f04e-9c2a-5894-939a-f8e05bfd83eb",
+      "chunk_index": 0,
+      "text": "# WorkflowEngine — Product Reference\n\n## Overview\n\nWorkflowEngine is a no-code/low-code automation platform that connects triggers (events from integrated apps) to actions (operations in internal or external systems). It is designed for operations, RevOps, and engineering teams who need reliable, observable automation without building custom integrations.\n\n**Current stable version:** 3.1.2  \n**Previous stable version:** 3.0.5",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Overview"
+        ],
+        "section": "Overview",
+        "chunk_index": 0,
+        "chunk_id": "a295f04e-9c2a-5894-939a-f8e05bfd83eb"
+      }
+    },
+    {
+      "chunk_id": "c8bcea45-24d4-5dc0-8de8-46ea3e46ff98",
+      "chunk_index": 1,
+      "text": "## Core Modules\n\n### Triggers\n\nEvents that start a workflow. Supported trigger types:\n\n- **Webhook** — HTTP POST to a unique workflow URL\n- **Schedule** — cron expression (e.g., `0 9 * * 1` = every Monday at 09:00)\n- **App event** — native events from connected apps (e.g., \"new Jira ticket created\", \"Salesforce deal closed\")\n- **Manual** — triggered by a user via the UI or API\n\nTrigger reliability: Webhook triggers have an at-least-once delivery guarantee. Idempotency keys (`X-Workflow-Idempotency-Key` header) prevent duplicate execution.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Core Modules",
+          "Triggers"
+        ],
+        "section": "Triggers",
+        "chunk_index": 1,
+        "chunk_id": "c8bcea45-24d4-5dc0-8de8-46ea3e46ff98"
+      }
+    },
+    {
+      "chunk_id": "d2ade1cf-6c53-5fcc-b9c9-672bbc25ca8b",
+      "chunk_index": 2,
+      "text": "### Actions\n\nOperations performed when a workflow runs. Each action connects to an integration and performs a specific operation (create record, send message, update field, call API endpoint, etc.).\n\n- Actions execute sequentially by default. Parallel branches available on Professional+.\n- Maximum actions per workflow: 50 (Starter), 200 (Professional), unlimited (Business/Enterprise).\n- Action timeout: 30 seconds per action. Use async actions for long-running operations.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Core Modules",
+          "Actions"
+        ],
+        "section": "Actions",
+        "chunk_index": 2,
+        "chunk_id": "d2ade1cf-6c53-5fcc-b9c9-672bbc25ca8b"
+      }
+    },
+    {
+      "chunk_id": "81876501-c0a2-5f95-a4ab-a4ae4641a7d5",
+      "chunk_index": 3,
+      "text": "### Scheduling\n\nCron-based and interval-based scheduling.\n\n- Timezone support: all IANA timezones. Configure in workflow Settings → Schedule → Timezone.\n- Missed executions: if a scheduled workflow fails to run (e.g., during maintenance), it will execute once on recovery — it does not back-fill all missed runs.\n- If scheduled jobs are not executing, check: workflow is enabled, schedule is valid (use the cron validator in the UI), and the workflow has not exceeded the error threshold (3 consecutive failures pauses the workflow).",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Core Modules",
+          "Scheduling"
+        ],
+        "section": "Scheduling",
+        "chunk_index": 3,
+        "chunk_id": "81876501-c0a2-5f95-a4ab-a4ae4641a7d5"
+      }
+    },
+    {
+      "chunk_id": "5c8ef4da-0730-52cf-bbda-c4a8682bb262",
+      "chunk_index": 4,
+      "text": "### Error Handling\n\n- **Retry policy:** configurable per workflow. Default: 3 retries with exponential backoff.\n- **Dead-letter queue (DLQ):** failed executions after all retries are stored for 7 days. Review at Workflows → [workflow] → Execution History → Failed.\n- **Error notifications:** configure email/Slack alerts when a workflow enters error state.\n- **Circuit breaker:** after 10 consecutive failures, the workflow is automatically paused to prevent cascading errors.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Core Modules",
+          "Error Handling"
+        ],
+        "section": "Error Handling",
+        "chunk_index": 4,
+        "chunk_id": "5c8ef4da-0730-52cf-bbda-c4a8682bb262"
+      }
+    },
+    {
+      "chunk_id": "a9f5f3d3-ff7e-5c09-94c1-3079a99270a9",
+      "chunk_index": 5,
+      "text": "### Templates\n\nPre-built workflow templates for common use cases:\n\n- Ticket-to-task sync (Zendesk ↔ Jira)\n- New customer onboarding sequence\n- SLA breach alert escalation\n- Nightly data export to Snowflake\n- Salesforce deal won → Slack announcement\n\nTemplates are available at: Workflows → New → Browse Templates.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Core Modules",
+          "Templates"
+        ],
+        "section": "Templates",
+        "chunk_index": 5,
+        "chunk_id": "a9f5f3d3-ff7e-5c09-94c1-3079a99270a9"
+      }
+    },
+    {
+      "chunk_id": "73441c46-2522-565c-bb39-18ce6180b408",
+      "chunk_index": 6,
+      "text": "## Common Support Scenarios\n\n### Scheduled workflow not running\n\n1. Confirm the workflow is **enabled** (green status indicator).\n2. Validate the cron expression using Workflows → [workflow] → Schedule → Validate.\n3. Check if the workflow was auto-paused: 3 consecutive failures trigger an automatic pause.\n4. Review Execution History for the last attempted run and its error.\n5. Check timezone — a workflow scheduled for \"09:00\" in a UTC workflow running in a US timezone will appear to run at unexpected local times.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Common Support Scenarios",
+          "Scheduled workflow not running"
+        ],
+        "section": "Scheduled workflow not running",
+        "chunk_index": 6,
+        "chunk_id": "73441c46-2522-565c-bb39-18ce6180b408"
+      }
+    },
+    {
+      "chunk_id": "63fc9b7e-8ea0-57c8-8f84-bd6fe4994576",
+      "chunk_index": 7,
+      "text": "### Workflow runs but changes don't persist\n\nThis is usually an action configuration issue:\n\n1. Open the execution log for the failed run: Execution History → [run] → Action Detail.\n2. Look for `200 OK` responses with empty bodies — some APIs return success but don't apply the change if required fields are missing.\n3. Verify the action's field mapping: the correct record ID field must be mapped from a previous step.\n4. Enable \"Strict mode\" on the action to surface silent failures.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Common Support Scenarios",
+          "Workflow runs but changes don't persist"
+        ],
+        "section": "Workflow runs but changes don't persist",
+        "chunk_index": 7,
+        "chunk_id": "63fc9b7e-8ea0-57c8-8f84-bd6fe4994576"
+      }
+    },
+    {
+      "chunk_id": "71dd05b5-9dc6-5920-9943-ffd153fc34c4",
+      "chunk_index": 8,
+      "text": "### Duplicate workflow executions\n\nIf a webhook trigger is causing duplicate executions:\n\n1. Enable idempotency: add `X-Workflow-Idempotency-Key` to webhook calls (typically the source event ID).\n2. WorkflowEngine deduplicates identical idempotency keys within a 24-hour window.\n3. If duplicates persist, check if the source system is retrying failed webhook deliveries — configure the source to check for `200 OK` before retrying.",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Common Support Scenarios",
+          "Duplicate workflow executions"
+        ],
+        "section": "Duplicate workflow executions",
+        "chunk_index": 8,
+        "chunk_id": "71dd05b5-9dc6-5920-9943-ffd153fc34c4"
+      }
+    },
+    {
+      "chunk_id": "71c2a7a6-4a44-5060-90ae-e8014d10e58e",
+      "chunk_index": 9,
+      "text": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Active workflows | 10 | 100 | 1,000 | Unlimited |\n| Executions/month | 1,000 | 50,000 | 500,000 | Unlimited |\n| Actions per workflow | 50 | 200 | 500 | Unlimited |\n| Parallel branches | No | Yes | Yes | Yes |\n| Support SLA | 48h | 24h | 8h | 2h |",
+      "metadata": {
+        "source": "knowledge_base/products/workflowengine.md",
+        "document_type": "product",
+        "product": "WorkflowEngine",
+        "document_title": "WorkflowEngine — Product Reference",
+        "heading_path": [
+          "WorkflowEngine — Product Reference",
+          "Pricing & Limits by Plan"
+        ],
+        "section": "Pricing & Limits by Plan",
+        "chunk_index": 9,
+        "chunk_id": "71c2a7a6-4a44-5060-90ae-e8014d10e58e"
+      }
+    }
+  ]
+}

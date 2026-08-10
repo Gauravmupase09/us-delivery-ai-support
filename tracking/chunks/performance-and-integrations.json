@@ -1,0 +1,209 @@
+{
+  "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+  "document_type": "troubleshooting",
+  "product": null,
+  "document_title": "Troubleshooting: Performance Issues",
+  "chunk_count": 11,
+  "chunks": [
+    {
+      "chunk_id": "7cfd8c06-694b-50b7-9f5c-fa9f1a35c42b",
+      "chunk_index": 0,
+      "text": "# Troubleshooting: Performance Issues\n\nThis guide covers performance degradation, timeouts, and slow response issues across all products.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues"
+        ],
+        "section": "Troubleshooting: Performance Issues",
+        "chunk_index": 0,
+        "chunk_id": "7cfd8c06-694b-50b7-9f5c-fa9f1a35c42b"
+      }
+    },
+    {
+      "chunk_id": "5513287f-8446-56dc-9935-b314a7e28f6b",
+      "chunk_index": 1,
+      "text": "## Error Reference\n\n| Error | Likely Cause | Resolution |\n|-------|-------------|------------|\n| `ERR_CONNECTION_TIMEOUT after 30s` | Network or source unreachable | Check firewall, VPN, and source availability |\n| `PIPELINE_STALLED: no heartbeat for 15 minutes` | Pipeline worker crashed or source blocked | Restart pipeline; check source credentials |\n| `RATE_LIMIT_EXCEEDED: retry after 60s` | API quota hit on source or destination | Reduce batch size or add retry backoff |\n| `QUOTA_EXCEEDED: storage limit reached` | Plan storage limit hit | Archive old data or upgrade plan |\n| `DEPENDENCY_UNAVAILABLE` | Downstream service unreachable | Check status page; retry after resolution |",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "Error Reference"
+        ],
+        "section": "Error Reference",
+        "chunk_index": 1,
+        "chunk_id": "5513287f-8446-56dc-9935-b314a7e28f6b"
+      }
+    },
+    {
+      "chunk_id": "2f3310a5-5b5f-5abd-83aa-2b4dce255e20",
+      "chunk_index": 2,
+      "text": "## Diagnosing Slow Performance\n\n### Step 1 — Identify where the slowness is\n\n- **UI slow (all pages):** likely a client-side network issue or a platform-wide incident. Check the status page at `status.yourplatform.com`.\n- **Specific page/feature slow:** usually a heavy query or a missing cache.\n- **API slow:** check response headers for `X-Processing-Time`. If > 2000ms, open a support ticket with the request ID.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "Diagnosing Slow Performance",
+          "Step 1 — Identify where the slowness is"
+        ],
+        "section": "Step 1 — Identify where the slowness is",
+        "chunk_index": 2,
+        "chunk_id": "2f3310a5-5b5f-5abd-83aa-2b4dce255e20"
+      }
+    },
+    {
+      "chunk_id": "f5d4f49f-0cba-5ce6-987b-5ebfc2010488",
+      "chunk_index": 3,
+      "text": "### Step 2 — Check for active incidents\n\nAlways check `status.yourplatform.com` before investigating further. Many performance reports resolve automatically when an incident clears.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "Diagnosing Slow Performance",
+          "Step 2 — Check for active incidents"
+        ],
+        "section": "Step 2 — Check for active incidents",
+        "chunk_index": 3,
+        "chunk_id": "f5d4f49f-0cba-5ce6-987b-5ebfc2010488"
+      }
+    },
+    {
+      "chunk_id": "3eea3404-a02e-5670-bdd5-c56ba6f801f0",
+      "chunk_index": 4,
+      "text": "### Step 3 — Query and data volume\n\nFor AnalyticsHub and DataBridge Pro, large data volumes are the most common cause:\n\n- Narrow the date range or add filters.\n- Enable query caching.\n- For DataBridge Pro: reduce `batch_size` and enable `exponential` retry policy.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "Diagnosing Slow Performance",
+          "Step 3 — Query and data volume"
+        ],
+        "section": "Step 3 — Query and data volume",
+        "chunk_index": 4,
+        "chunk_id": "3eea3404-a02e-5670-bdd5-c56ba6f801f0"
+      }
+    },
+    {
+      "chunk_id": "d1019a4d-13fb-5008-889d-ed8276c083c0",
+      "chunk_index": 5,
+      "text": "## AnalyticsHub: Dashboard Timeout\n\n**Symptom:** Dashboard fails to load; spinner runs indefinitely or \"Query timed out\" appears.\n\n**Resolution:**\n\n1. Edit the slowest widget and open the Query Profiler.\n2. Look for full-table scans (no `WHERE` clause or no index hit).\n3. Add a date filter: even `WHERE created_at > NOW() - INTERVAL '90 days'` dramatically reduces scan size.\n4. Enable query caching: Data Sources → [source] → Enable Query Cache (5-minute TTL default).\n5. If the query is optimised and still slow, raise query timeout limit: Settings → Data Sources → [source] → Timeout → increase to 300s.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "AnalyticsHub: Dashboard Timeout"
+        ],
+        "section": "AnalyticsHub: Dashboard Timeout",
+        "chunk_index": 5,
+        "chunk_id": "d1019a4d-13fb-5008-889d-ed8276c083c0"
+      }
+    },
+    {
+      "chunk_id": "2247639d-b515-51f4-a608-93f1e6c76307",
+      "chunk_index": 6,
+      "text": "## DataBridge Pro: Pipeline Throughput Degradation\n\n**Symptom:** Records processed per second drops significantly; backlog grows.\n\n**Resolution:**\n\n1. Check Monitoring → Pipelines → [pipeline] → Throughput graph for when degradation started.\n2. Common causes at this timestamp:\n   - Source API started rate-limiting (look for `RATE_LIMIT_EXCEEDED` in logs)\n   - Connector version was auto-updated (check connector changelog)\n   - Network latency increase to source\n3. Reduce `batch_size` to 100 temporarily — smaller batches are less likely to be rate-limited.\n4. Switch `retry_policy` to `exponential` if not already set.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Performance Issues",
+          "DataBridge Pro: Pipeline Throughput Degradation"
+        ],
+        "section": "DataBridge Pro: Pipeline Throughput Degradation",
+        "chunk_index": 6,
+        "chunk_id": "2247639d-b515-51f4-a608-93f1e6c76307"
+      }
+    },
+    {
+      "chunk_id": "c0c00583-0e47-59ad-b147-893f91ed5a81",
+      "chunk_index": 7,
+      "text": "## Common Integration Errors\n\n| Error | Integration | Cause | Fix |\n|-------|------------|-------|-----|\n| `403 Forbidden` | Salesforce | OAuth token lacks `api` scope | Regenerate token with correct scopes |\n| `404 Not Found` on valid endpoint | Any REST | API version mismatch | Confirm API version in connector config |\n| Webhook not received | All | Endpoint not reachable from cloud | Whitelist platform IP ranges |\n| `CHECKSUM_MISMATCH` | DataBridge Pro | Data corruption or wrong key | Verify encryption key; contact support |\n| `INVALID_CONFIGURATION` | WorkflowEngine | Missing required field in action | Review action field mapping |",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Integration Issues",
+          "Common Integration Errors"
+        ],
+        "section": "Common Integration Errors",
+        "chunk_index": 7,
+        "chunk_id": "c0c00583-0e47-59ad-b147-893f91ed5a81"
+      }
+    },
+    {
+      "chunk_id": "63b195e0-0d71-563e-9321-bc551f3ec660",
+      "chunk_index": 8,
+      "text": "## Platform IP Ranges for Webhook Allowlisting\n\nIf your infrastructure requires inbound IP allowlisting, add the following ranges:\n\n```\nUS-East:  203.0.113.0/24\nUS-West:  198.51.100.0/24\nEU-West:  192.0.2.0/24\nAPAC:     203.0.114.0/24\n```\n\nThese ranges are static and change only with 30-day advance notice on the status page.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Integration Issues",
+          "Platform IP Ranges for Webhook Allowlisting"
+        ],
+        "section": "Platform IP Ranges for Webhook Allowlisting",
+        "chunk_index": 8,
+        "chunk_id": "63b195e0-0d71-563e-9321-bc551f3ec660"
+      }
+    },
+    {
+      "chunk_id": "8cdab1e3-5a1b-55e5-880a-6ab7cee3d8ec",
+      "chunk_index": 9,
+      "text": "## Salesforce Integration: Common Issues\n\n1. **`refresh_token` scope missing** — the Connected App must have `api`, `refresh_token`, and `offline_access` scopes. Scopes cannot be added to an existing OAuth token; revoke and re-authorise.\n2. **Field API name vs label** — integrations use API field names (e.g., `AccountNumber`), not display labels (e.g., \"Account Number\"). Use Salesforce's Object Manager to find the API name.\n3. **Sandbox vs Production URLs** — confirm the integration is pointed to the correct Salesforce instance URL (`login.salesforce.com` for production, `test.salesforce.com` for sandbox).",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Integration Issues",
+          "Salesforce Integration: Common Issues"
+        ],
+        "section": "Salesforce Integration: Common Issues",
+        "chunk_index": 9,
+        "chunk_id": "8cdab1e3-5a1b-55e5-880a-6ab7cee3d8ec"
+      }
+    },
+    {
+      "chunk_id": "2d29683f-1712-5328-8620-209a9a848a47",
+      "chunk_index": 10,
+      "text": "## Snowflake Integration: Common Issues\n\n1. **Warehouse suspended** — Snowflake auto-suspends idle warehouses. The first query after suspension includes a cold-start delay (5–60s). Enable auto-resume on the warehouse.\n2. **Role permissions** — the Snowflake role used by the integration must have `USAGE` on the database and schema, and `SELECT` (or `INSERT`/`UPDATE` as needed) on the tables.\n3. **IP allowlisting** — if Snowflake is configured with a network policy, add the platform IP ranges above.",
+      "metadata": {
+        "source": "knowledge_base/troubleshooting/performance-and-integrations.md",
+        "document_type": "troubleshooting",
+        "product": null,
+        "document_title": "Troubleshooting: Performance Issues",
+        "heading_path": [
+          "Troubleshooting: Integration Issues",
+          "Snowflake Integration: Common Issues"
+        ],
+        "section": "Snowflake Integration: Common Issues",
+        "chunk_index": 10,
+        "chunk_id": "2d29683f-1712-5328-8620-209a9a848a47"
+      }
+    }
+  ]
+}

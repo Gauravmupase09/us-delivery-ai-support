@@ -1,0 +1,197 @@
+{
+  "source": "knowledge_base/products/analyticshub.md",
+  "document_type": "product",
+  "product": "AnalyticsHub",
+  "document_title": "AnalyticsHub — Product Reference",
+  "chunk_count": 10,
+  "chunks": [
+    {
+      "chunk_id": "22f05de0-cb01-5bc0-b69f-6a45a84106fc",
+      "chunk_index": 0,
+      "text": "# AnalyticsHub — Product Reference\n\n## Overview\n\nAnalyticsHub is a self-serve business intelligence platform that connects to live data sources, enables drag-and-drop dashboard creation, and delivers scheduled reports via email, Slack, or webhook. It is designed for both technical and non-technical users.\n\n**Current stable version:** 3.0.0  \n**Previous stable version:** 2.9.4",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Overview"
+        ],
+        "section": "Overview",
+        "chunk_index": 0,
+        "chunk_id": "22f05de0-cb01-5bc0-b69f-6a45a84106fc"
+      }
+    },
+    {
+      "chunk_id": "b0e2bd80-900c-50d7-ad8c-3c7393adf30f",
+      "chunk_index": 1,
+      "text": "## Core Modules\n\n### Dashboard\n\nInteractive visualisation canvas. Supports charts (line, bar, scatter, pie, heatmap), KPI tiles, data tables, and embedded SQL views.\n\n- **Performance note:** dashboards with more than 20 widgets or queries spanning > 12 months of data may load slowly. Use the Query Optimiser (Settings → Performance → Optimise) before publishing.\n- Auto-refresh interval: configurable from 1 minute to 24 hours.\n- Sharing: dashboards can be shared as view-only links (no login required) or embedded via iframe.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Core Modules",
+          "Dashboard"
+        ],
+        "section": "Dashboard",
+        "chunk_index": 1,
+        "chunk_id": "b0e2bd80-900c-50d7-ad8c-3c7393adf30f"
+      }
+    },
+    {
+      "chunk_id": "31ab1342-d964-5291-b22b-00e1b53c451f",
+      "chunk_index": 2,
+      "text": "### Reports\n\nScheduled PDF/CSV/Excel exports delivered on a cron schedule.\n\n- Maximum report size: 50 MB. Reports exceeding this are split into parts automatically.\n- Exports are retained for 30 days in Settings → Reports → Archive.\n- If an export is truncated at 1000 rows, check the plan limit (Starter: 1000 rows, Professional: 100,000 rows, Business/Enterprise: unlimited).",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Core Modules",
+          "Reports"
+        ],
+        "section": "Reports",
+        "chunk_index": 2,
+        "chunk_id": "31ab1342-d964-5291-b22b-00e1b53c451f"
+      }
+    },
+    {
+      "chunk_id": "6a9d2828-7419-5f52-bcb6-2240a25e30a1",
+      "chunk_index": 3,
+      "text": "### Data Sources\n\nConnectors to databases (PostgreSQL, MySQL, Snowflake, BigQuery, Redshift), APIs (REST/GraphQL with OAuth), and file uploads (CSV, Excel, JSON).\n\n- Data source credentials are encrypted at rest with AES-256 and in transit with TLS 1.3.\n- Connection test available before saving: Settings → Data Sources → [source] → Test Connection.\n- Query timeout: 120 seconds (configurable up to 600s for Business/Enterprise).",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Core Modules",
+          "Data Sources"
+        ],
+        "section": "Data Sources",
+        "chunk_index": 3,
+        "chunk_id": "6a9d2828-7419-5f52-bcb6-2240a25e30a1"
+      }
+    },
+    {
+      "chunk_id": "7ee4383b-52f7-5037-a1b8-5689c9591377",
+      "chunk_index": 4,
+      "text": "### Alerts\n\nThreshold-based alerts that fire when a metric crosses a defined boundary.\n\n- Alert channels: email, Slack, PagerDuty, webhook.\n- Alert suppression: set a cool-down period to avoid alert storms (minimum 5 minutes).\n- If alerts are not firing, verify the channel token is valid: Settings → Alerts → [alert] → Test Alert.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Core Modules",
+          "Alerts"
+        ],
+        "section": "Alerts",
+        "chunk_index": 4,
+        "chunk_id": "7ee4383b-52f7-5037-a1b8-5689c9591377"
+      }
+    },
+    {
+      "chunk_id": "b5d7589e-432e-509a-8375-2160351ebf3f",
+      "chunk_index": 5,
+      "text": "### Exports\n\nOn-demand data export from any dashboard widget or underlying query.\n\n- Supported formats: CSV, Excel (.xlsx), JSON, Parquet.\n- Row limit by plan: Starter 1,000 | Professional 100,000 | Business 1,000,000 | Enterprise unlimited.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Core Modules",
+          "Exports"
+        ],
+        "section": "Exports",
+        "chunk_index": 5,
+        "chunk_id": "b5d7589e-432e-509a-8375-2160351ebf3f"
+      }
+    },
+    {
+      "chunk_id": "de251a67-3a0e-5eb7-a901-a295f73dcaa6",
+      "chunk_index": 6,
+      "text": "## Common Support Scenarios\n\n### Dashboard loads slowly or times out\n\n1. Open the Query Profiler: Dashboard → [widget] → Edit → Profiler.\n2. Look for full-table scans or missing indexes on the source database.\n3. Add date range filters to limit the data window.\n4. Enable caching for the data source: Settings → Data Sources → [source] → Enable Query Cache.\n5. If the issue persists after caching, contact support — the team can review query plans.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Common Support Scenarios",
+          "Dashboard loads slowly or times out"
+        ],
+        "section": "Dashboard loads slowly or times out",
+        "chunk_index": 6,
+        "chunk_id": "de251a67-3a0e-5eb7-a901-a295f73dcaa6"
+      }
+    },
+    {
+      "chunk_id": "afa0f51c-188a-501e-9c68-515babe7e811",
+      "chunk_index": 7,
+      "text": "### Report exports truncated at 1000 rows\n\nThis is a plan limit, not a bug.\n\n- Starter plan: 1,000 rows per export.\n- Upgrade to Professional or above for higher limits.\n- Workaround (Starter): split the export into multiple date ranges.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Common Support Scenarios",
+          "Report exports truncated at 1000 rows"
+        ],
+        "section": "Report exports truncated at 1000 rows",
+        "chunk_index": 7,
+        "chunk_id": "afa0f51c-188a-501e-9c68-515babe7e811"
+      }
+    },
+    {
+      "chunk_id": "67afb8d1-db0f-5f3c-978e-49082afee685",
+      "chunk_index": 8,
+      "text": "### Alert not triggering\n\n1. Confirm the alert condition is actually met by running the underlying query manually.\n2. Check the cool-down period — the alert may be suppressed.\n3. Verify the notification channel token: Settings → Alerts → [alert] → Test Alert.\n4. Check email spam folder or Slack app permissions if the alert fires (visible in alert history) but messages are not received.",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Common Support Scenarios",
+          "Alert not triggering"
+        ],
+        "section": "Alert not triggering",
+        "chunk_index": 8,
+        "chunk_id": "67afb8d1-db0f-5f3c-978e-49082afee685"
+      }
+    },
+    {
+      "chunk_id": "fc545403-ece1-5c28-a53c-a39508385a74",
+      "chunk_index": 9,
+      "text": "## Pricing & Limits by Plan\n\n| Feature | Starter | Professional | Business | Enterprise |\n|---------|---------|--------------|----------|------------|\n| Dashboards | 5 | 50 | 500 | Unlimited |\n| Scheduled reports | 2 | 20 | 100 | Unlimited |\n| Export row limit | 1,000 | 100,000 | 1,000,000 | Unlimited |\n| Data source connections | 2 | 10 | 50 | Unlimited |\n| Support SLA | 48h | 24h | 8h | 2h |",
+      "metadata": {
+        "source": "knowledge_base/products/analyticshub.md",
+        "document_type": "product",
+        "product": "AnalyticsHub",
+        "document_title": "AnalyticsHub — Product Reference",
+        "heading_path": [
+          "AnalyticsHub — Product Reference",
+          "Pricing & Limits by Plan"
+        ],
+        "section": "Pricing & Limits by Plan",
+        "chunk_index": 9,
+        "chunk_id": "fc545403-ece1-5c28-a53c-a39508385a74"
+      }
+    }
+  ]
+}
